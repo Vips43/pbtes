@@ -1,5 +1,5 @@
 import Admin from "../models/adminModel.js";
-import { uploadImage, sendEmail } from "../utils/helpers.js";
+import { uploadImage, } from "../utils/helpers.js";
 
 export const addCategory = async (req, res) => {
   try {
@@ -37,14 +37,14 @@ export const adImageRequest = async (req, res) => {
 
     const data = `Name - ${name} \n Email - ${email} \n Ad Image - ${imageLink} \n Link - ${link}`;
 
-    const mail = await sendEmail({
-      name,
-      email: "exteam.epcorn@gmail.com",
-      link: data,
-      template: "d-fc75cd16e4eb40ff8ee09b416abea226",
-    });
-    if (!mail)
-      return res.status(500).json({ msg: "Server error, try again later." });
+    // const mail = await sendEmail({
+    //   name,
+    //   email: "exteam.epcorn@gmail.com",
+    //   link: data,
+    //   template: "d-fc75cd16e4eb40ff8ee09b416abea226",
+    // });
+    // if (!mail)
+    //   return res.status(500).json({ msg: "Server error, try again later." });
 
     return res.json({
       msg: "Request has been submitted. Our team will be get back to you",

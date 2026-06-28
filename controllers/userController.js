@@ -18,15 +18,15 @@ export const registerUser = async (req, res) => {
     const verificationToken = crypto.randomBytes(40).toString("hex");
 
     const newName = capitalLetter(name);
-    const link = `https://pestbytes.com/verify-account?token=${verificationToken}&email=${email}`;
-    const mail = await sendEmail({
-      name: newName,
-      email,
-      link,
-      template: "d-458b69d16c73496f92254407bc4c50c7",
-    });
-    if (!mail)
-      return res.status(500).json({ msg: "Server error, try again later." });
+    // const link = `https://pestbytes.com/verify-account?token=${verificationToken}&email=${email}`;
+    // const mail = await sendEmail({
+    //   name: newName,
+    //   email,
+    //   link,
+    //   template: "d-458b69d16c73496f92254407bc4c50c7",
+    // });
+    // if (!mail)
+    //   return res.status(500).json({ msg: "Server error, try again later." });
 
     await User.create({
       name: newName,
